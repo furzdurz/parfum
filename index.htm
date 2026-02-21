@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Parfüm Reviews – Luxury Edition</title>
+
+    <style>
+	
+	
+	
+	@media (max-width: 600px) {
+
+    .card {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .card-header img {
+        width: 55px;
+        height: 80px;
+    }
+
+    h3 {
+        font-size: 18px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr; /* 1 Spalte auf Handy */
+        gap: 20px;
+    }
+
+    .search-box input {
+        width: 90%;
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .search-results {
+        max-width: 90%;
+        padding: 15px;
+    }
+}
+
+	
+	.search-results {
+    margin-top: 20px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(212,175,55,0.35);
+    padding: 18px 22px;
+    border-radius: 16px;
+    max-width: 650px;
+    margin-left: auto;
+    margin-right: auto;
+    display: none;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.search-results-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    background: var(--gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+}
+
+.search-result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: 0.3s;
+}
+
+.search-result-item:hover {
+    background: rgba(212,175,55,0.08);
+    padding-left: 8px;
+    border-radius: 10px;
+}
+
+.search-result-item:last-child {
+    border-bottom: none;
+}
+
+.search-result-item img {
+    width: 55px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid rgba(212,175,55,0.5);
+    box-shadow: 0 0 12px rgba(212,175,55,0.4);
+    transition: 0.3s;
+}
+
+.search-result-item:hover img {
+    transform: scale(1.07);
+    box-shadow: 0 0 20px rgba(212,175,55,0.7);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+	
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap');
+
+        body {
+            margin: 0;
+            background: linear-gradient(180deg, #111111, #0c0c0c 40%, #0a0a0a);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --gold: linear-gradient(135deg, #c9a43b, #f1d98c, #a67c00);
+            --gold-solid: #d4af37;
+        }
+
+        /* HERO SECTION */
+        .hero {
+    height: 55vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+
+    background-image:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.8)),
+        url('https://i2.pickpik.com/photos/656/695/735/perfume-bottle-scent-aroma-preview.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-bottom: 1px solid rgba(212,175,55,0.15);
+}
+
+
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 70px;
+            font-weight: 700;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        .hero p {
+            font-size: 22px;
+            opacity: 0.85;
+            margin-bottom: 40px;
+        }
+
+        /* SEARCH BOX */
+        .search-box input {
+            width: 70%;
+            max-width: 600px;
+            padding: 16px;
+            font-size: 18px;
+            border-radius: 40px;
+            border: 1px solid rgba(212,175,55,0.25);
+            outline: none;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--gold-solid);
+            box-shadow: 0 0 25px rgba(212,175,55,0.35);
+        }
+
+        /* SECTION */
+        .section {
+            padding: 70px 20px;
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .section h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        /* GOLD DIVIDER */
+        .divider {
+            width: 120px;
+            height: 3px;
+            margin: 40px auto;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        /* ABOUT SECTION */
+        .about {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 80px auto;
+            font-size: 20px;
+            opacity: 0.85;
+            line-height: 1.7;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 40px;
+        }
+
+        /* CARD */
+        .card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 35px;
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(212,175,55,0.25);
+    box-shadow: 0 0 25px rgba(0,0,0,0.55);
+    transition: 0.35s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-12px) scale(1.03);
+    border-color: var(--gold-solid);
+    box-shadow: 0 0 45px rgba(212,175,55,0.35);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.card-header img {
+    width: 90px;
+    height: 130px; /* Hochformat */
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 0 18px rgba(212,175,55,0.45);
+    border: 1px solid rgba(212,175,55,0.5);
+    transition: 0.3s;
+}
+
+
+.card:hover .card-header img {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px rgba(212,175,55,0.6);
+}
+
+
+        .card h3 {
+    margin: 0 0 12px 0;
+    font-size: 24px;
+    font-family: 'Playfair Display', serif;
+    color: #ffffff;
+}
+
+
+        .card a {
+            text-decoration: none;
+            color: #f1d98c;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        /* WHY US SECTION */
+        .why-us {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .why-card {
+            text-align: center;
+            padding: 25px;
+            border-radius: 15px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(212,175,55,0.18);
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+
+        .why-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold-solid);
+        }
+
+        .why-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--gold-solid);
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 80px;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.6;
+            border-top: 1px solid rgba(212,175,55,0.15);
+        }
+    
+	/* NAVIGATION */
+.nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0.35);
+    border-bottom: 1px solid rgba(212,175,55,0.25);
+    z-index: 999;
+}
+
+.nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    background: var(--gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 600;
+}
+
+.nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+.nav ul li a {
+    color: #f1d98c;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.nav ul li a:hover {
+    color: white;
+    text-shadow: 0 0 10px rgba(212,175,55,0.7);
+}
+
+/* ANIMATIONEN */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+	
+	</style>
+
+    <script>
+        function searchPerfume() {
+            let input = document.getElementById("search").value.toLowerCase();
+            let cards = document.getElementsByClassName("card");
+
+            for (let i = 0; i < cards.length; i++) {
+                let name = cards[i].innerText.toLowerCase();
+                cards[i].style.display = name.includes(input) ? "" : "none";
+            }
+        }
+    </script>
+	
+	<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const elements = document.querySelectorAll(".fade-in");
+
+    function checkPosition() {
+        elements.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 100) {
+                el.classList.add("show");
+            }
+        });
+    }
+
+    window.addEventListener("scroll", checkPosition);
+    checkPosition();
+});
+</script>
+
+<script>
+function searchPerfume() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let cards = document.getElementsByClassName("card");
+    let resultsBox = document.getElementById("search-results");
+
+    // Wenn nichts eingegeben → Box ausblenden
+    if (input === "") {
+        resultsBox.style.display = "none";
+        resultsBox.innerHTML = "";
+        return;
+    }
+
+    let results = [];
+
+    // Cards durchsuchen
+    for (let i = 0; i < cards.length; i++) {
+        let name = cards[i].innerText.toLowerCase();
+        let img = cards[i].querySelector("img").src;
+        let title = cards[i].querySelector("h3").innerText;
+        let link = cards[i].querySelector("a").href;
+
+        if (name.includes(input)) {
+            results.push({ title, img, link });
+        }
+    }
+
+    // Ergebnisse anzeigen
+    if (results.length > 0) {
+        resultsBox.style.display = "block";
+        resultsBox.innerHTML = "<strong>Ergebnisse:</strong><br><br>";
+
+        results.forEach(r => {
+            resultsBox.innerHTML += `
+                <div class="search-result-item">
+                    <span>${r.title}</span>
+                    <a href="${r.link}">
+                        <img src="${r.img}">
+                    </a>
+                </div>
+            `;
+        });
+
+    } else {
+        resultsBox.style.display = "block";
+        resultsBox.innerHTML = "Keine Treffer gefunden.";
+    }
+}
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	
+</head>
+
+<body>
+<!-- NAVIGATION -->
+<nav class="nav">
+    <div class="nav-logo">Parfumé</div>
+  
+</nav>
+
+
+<!-- HERO -->
+<div class="hero">
+    <h1>Parfüm Reviews</h1>
+    <p>Luxus. Eleganz. Alle Meinungen an einem Ort.</p>
+
+    <div class="search-box">
+        <input type="text" id="search" onkeyup="searchPerfume()" placeholder="Parfüm suchen...">
+    </div>
+	<div id="search-results" class="search-results"></div>
+
+</div>
+
+<!-- ABOUT SECTION -->
+<div class="section">
+    <div class="about">
+        Wir sammeln die exklusivsten Meinungen, Empfehlungen und Social‑Media‑Reviews aus TikTok & YouTube – 
+        damit du den perfekten Duft findest, der zu deinem Stil passt.
+    </div>
+
+    <div class="divider"></div>
+
+    <h2>Beliebte Parfüms</h2>
+
+    <div class="grid">
+
+    <div class="card fade-in">
+        <div class="card-header">
+            <h3>Dior Sauvage</h3>
+            <img src="https://images.pexels.com/photos/12562773/pexels-photo-12562773.jpeg">
+        </div>
+        <a href="dior-sauvage.html">Reviews ansehen →</a>
+    </div>
+
+    <div class="card fade-in">
+        <div class="card-header">
+            <h3>Bleu de Chanel</h3>
+            <img src="https://source.roboflow.com/bOlXhWKuuqdtFgl16jkCWBhpAuo2/1xmFPr9zVbBlKi9KHw3J/original.jpg">
+        </div>
+        <a href="bleu-de-chanel.html">Reviews ansehen →</a>
+    </div>
+
+    <div class="card fade-in">
+        <div class="card-header">
+            <h3>Baccarat Rouge 540</h3>
+            <img src="https://www.baccarat.com/dw/image/v2/BBLJ_PRD/on/demandware.static/-/Sites-EUROPE-Library/default/dwfacdc55f/images/LP/rouge-540/landing_br540_extrait.jpg?sw=414&q=90">
+        </div>
+        <a href="baccarat-rouge.html">Reviews ansehen →</a>
+    </div>
+
+    
+
+    <div class="card fade-in">
+        <div class="card-header">
+            <h3>JPG – Le Male Le Parfum</h3>
+            <img src="https://medias.jeanpaulgaultier.com/cdn-cgi/image/width=390,quality=90,format=avif/medias/sys_master/images/h9d/h3f/10688839843870/flacon-pdp-le-male-lp-jean-paul-gaultier/flacon-pdp-le-male-lp-jean-paul-gaultier.png">
+        </div>
+        <a href="le-male.html">Reviews ansehen →</a>
+    </div>
+
+</div>
+
+<h2>Warum wir?</h2>
+
+    <div class="why-us">
+        <div class="why-card">
+            <h4>Echte Meinungen</h4>
+            <p>Wir sammeln nur authentische Reviews aus TikTok & YouTube.</p>
+        </div>
+
+        <div class="why-card">
+            <h4>Luxus‑Design</h4>
+            <p>Elegante Präsentation für ein exklusives Erlebnis.</p>
+        </div>
+
+        <div class="why-card">
+            <h4>Schnelle Übersicht</h4>
+            <p>Finde sofort die wichtigsten Infos zu jedem Duft.</p>
+        </div>
+
+        <div class="why-card">
+            <h4>Top Empfehlungen</h4>
+            <p>Wir zeigen dir die beliebtesten Düfte der Community.</p>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- FOOTER -->
+<footer>
+    © 2025 Parfumé – Luxury Edition. Alle Rechte vorbehalten.
+</footer>
+
+</body>
+</html>
